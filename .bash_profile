@@ -1,3 +1,8 @@
+# On Linux, ~/.profile usually sources ~/.bashrc, which sources this file.
+# Bail out of the nested call instead of looping forever.
+[ -n "$_BASH_PROFILE_LOADING" ] && return;
+_BASH_PROFILE_LOADING=1;
+
 # Load the shell dotfiles, and then some:
 # * ~/.path can be used to extend `$PATH`.
 # * ~/.extra can be used for other settings you don’t want to commit.
@@ -7,11 +12,12 @@ done;
 unset file;
 
 # fzf key bindings and completion
-command -v fzf &> /dev/null && eval "$(fzf --bash)";
+# (older distro builds of fzf don't support --bash)
+command -v fzf &> /dev/null && eval "$(fzf --bash 2> /dev/null)";
 
 # nvm
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh";
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm";
+[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh";
+[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm";
 
 # Kubernetes aliases (https://github.com/ahmetb/kubectl-aliases)
 [ -f ~/.kubectl_aliases ] && source ~/.kubectl_aliases;
@@ -20,3 +26,5 @@ command -v fzf &> /dev/null && eval "$(fzf --bash)";
 [ -f "$HOME/google-cloud-sdk/completion.bash.inc" ] && . "$HOME/google-cloud-sdk/completion.bash.inc";
 
 [ -f ~/.profile ] && source ~/.profile;
+
+unset _BASH_PROFILE_LOADING;

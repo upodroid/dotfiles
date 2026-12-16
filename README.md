@@ -1,6 +1,6 @@
 # dotfiles
 
-My dotfiles for macOS (bash). The layout and the bootstrap script are borrowed from [mathiasbynens/dotfiles](https://github.com/mathiasbynens/dotfiles).
+My bash dotfiles for macOS and Linux, including GitHub Codespaces. The layout and the bootstrap script are borrowed from [mathiasbynens/dotfiles](https://github.com/mathiasbynens/dotfiles).
 
 ## Installation
 
@@ -18,7 +18,7 @@ set -- -f; source bootstrap.sh
 
 ### Install Homebrew packages
 
-On a new Mac, pass `--brew`. It installs Homebrew if it's missing, then installs everything in the Brewfile before copying the dotfiles:
+On a new machine, pass `--brew`. It installs Homebrew if it's missing, then installs everything in the Brewfile before copying the dotfiles:
 
 ```bash
 set -- --brew; source bootstrap.sh
@@ -27,6 +27,12 @@ set -- --brew; source bootstrap.sh
 The flags can be combined (`set -- -f --brew`). If Homebrew is already installed, you can run `brew bundle --file=Brewfile` on its own instead.
 
 The Brewfile also installs Go tools (for example `powerline-go`, which draws the prompt) and kubectl plugins through krew.
+
+The Homebrew installer runs without its "Press RETURN" prompt. It does need sudo, so you may be asked for your password once at the start.
+
+### Linux and GitHub Codespaces
+
+The bootstrap also works on Linux. Homebrew installs to `/home/linuxbrew/.linuxbrew`, and `brew bundle` skips the casks that only run on macOS. If `rsync` isn't installed, the script copies the files with `tar` instead.
 
 ## What's in here
 

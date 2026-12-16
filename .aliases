@@ -142,6 +142,6 @@ alias reload="exec ${SHELL} -l"
 alias path='echo -e ${PATH//:/\\n}'
 
 # Personal
-alias ll='ls -alG'
+alias ll="ls -al ${colorflag}"
 alias vim="nvim"
 alias vi="nvim"
