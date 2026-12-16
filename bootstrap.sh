@@ -44,7 +44,7 @@ function installBrew() {
 		unset b;
 	fi;
 	if command -v brew &> /dev/null; then
-		brew bundle --file=Brewfile;
+		HOMEBREW_CODESPACES="${CODESPACES-}" brew bundle --file=Brewfile;
 	else
 		echo "Homebrew is not available; skipping Brewfile." >&2;
 	fi;
