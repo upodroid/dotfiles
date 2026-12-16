@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# Default editor
+export EDITOR=nvim;
+
+# nvm
+export NVM_DIR="$HOME/.nvm";
+
+# tenv / tfenv
+export TENV_AUTO_INSTALL=true;
+export TFENV_TERRAFORM_VERSION=latest-allowed;

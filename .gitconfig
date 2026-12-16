@@ -1,0 +1,17 @@
+[push]
+	autoSetupRemote = true
+[user]
+	name = upodroid
+	email = cy@borg.dev
+[branch]
+	autoSetupMerge = always
+[rebase]
+	autoStash = true
+[branch "master"]
+	remote = upstream
+	merge = refs/heads/master
+[remote]
+	pushDefault = origin
+[branch "main"]
+	remote = upstream
+	merge = refs/heads/main

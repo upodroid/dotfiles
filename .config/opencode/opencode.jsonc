@@ -1,0 +1,58 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "local",
+        // Reuses the gh CLI's OAuth login (stored in the macOS keychain) so it
+        // persists across sessions. The token is passed via env, not argv.
+        "command": [
+          "sh", "-c",
+          "GITHUB_PERSONAL_ACCESS_TOKEN=\"$(/opt/homebrew/bin/gh auth token)\" exec docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server"
+        ]
+      },
+      "gcloud": {
+        "type": "remote",
+        "url": "https://cloudcli.googleapis.com/mcp"
+      },
+      "observability": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@google-cloud/observability-mcp"
+        ]
+      },
+      "rea": {
+        "type": "local",
+        "command": ["rea", "mcp"]
+      }
+    }
+  },
+  "plugins": [
+    "@datadog/opencode-plugin"
+  ],
+  "providers": {
+    "maple": {
+      "name": "maple",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:8080/v1"
+      },
+      "models": {
+        "inkling-2-small-uncensored": {
+          "name": "Inkling 2 Small Uncensored"
+        },
+        "deepseek-v4-1-flash-1017-uncensored": {
+          "name": "DeepSeek V4.1 Flash Uncensored"
+        },
+        "amazon-ergo": {
+          "name": "Amazon Ergo"
+        },
+        "kimi-k3-1-pro": {
+          "name": "Kimi K3.1 Pro"
+        }
+      }
+    }
+  }
+}

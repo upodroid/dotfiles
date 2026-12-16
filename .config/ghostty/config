@@ -1,0 +1,4 @@
+font-family = Cascadia Code
+theme = Material Design Colors
+shell-integration-features = ssh-env,ssh-terminfo
+
